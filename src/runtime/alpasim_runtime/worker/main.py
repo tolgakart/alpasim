@@ -84,6 +84,7 @@ async def run_single_rollout(
             ep.sensorsim.address,
             skip=ep.sensorsim.skip,
             camera_catalog=camera_catalog,
+            render_dynamic_objects=user_config.simulation_config.render_dynamic_objects,
         )
         physics = PhysicsService(
             ep.physics.address,

@@ -48,11 +48,13 @@ class SensorsimService(ServiceBase[SensorsimServiceStub]):
         address: str,
         skip: bool,
         camera_catalog: CameraCatalog,
+        render_dynamic_objects: bool = True,
     ):
         super().__init__(address, skip)
         self._available_ego_masks: AvailableEgoMasksReturn | None = None
         self._available_ego_masks_lock = Lock()
         self._camera_catalog = camera_catalog
+        self._render_dynamic_objects = render_dynamic_objects
         self._available_cameras: Dict[
             str, list[AvailableCamerasReturn.AvailableCamera]
         ] = {}
@@ -225,17 +227,19 @@ class SensorsimService(ServiceBase[SensorsimServiceStub]):
                 end_pose=pose_to_grpc(end_pose),
             )
 
-        dynamic_objects = [
-            DynamicObject(
-                track_id=track_id,
-                pose_pair=trajectory_to_pose_pair(track_traj, delta=None),
-            )
-            for track_id, track_traj in traffic_trajectories.items()
-            if (
-                start_us in track_traj.time_range_us
-                and end_us in track_traj.time_range_us
-            )
-        ]
+        dynamic_objects = []
+        if self._render_dynamic_objects:
+            dynamic_objects = [
+                DynamicObject(
+                    track_id=track_id,
+                    pose_pair=trajectory_to_pose_pair(track_traj, delta=None),
+                )
+                for track_id, track_traj in traffic_trajectories.items()
+                if (
+                    start_us in track_traj.time_range_us
+                    and end_us in track_traj.time_range_us
+                )
+            ]
 
         definition = self._camera_catalog.get_camera_definition(
             scene_id, camera.logical_id

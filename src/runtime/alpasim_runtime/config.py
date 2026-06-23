@@ -203,6 +203,11 @@ class SimulationConfig:
     # Flag to enable grouping of render requests
     group_render_requests: bool = False
 
+    # If false, camera render requests are sent with an empty dynamic_objects list.
+    # This is useful for renderer integrations that only support novel-view camera
+    # rendering and do not yet consume per-frame actor poses.
+    render_dynamic_objects: bool = True
+
 
 @dataclass
 class SceneConfig:
