@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=69", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tdai-alpasim-bridge"
+version = "0.1.0"
+description = "AlpaSim sensorsim bridge backed by the TDAI render API."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+  "grpcio>=1.74",
+  "numpy>=1.26",
+  "Pillow>=10.3",
+  "protobuf>=5.29",
+  "requests>=2.32",
+]
+
+[project.scripts]
+tdai-alpasim-bridge = "tdai_alpasim_bridge.cli:main"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
